@@ -2,10 +2,11 @@
 **QUESTION 1 :Write a program to implement singly linked list as an ADT that supports the following operations: i. ii. iii. iv. vi. Insert an element x at the beginning of the singly linked list, Insert an element x at ith position in the singly linked list ,Remove an element from the beginning of the doubly linked list,  Remove an element from ith position in the singly linked list. Search for an element x in the singly linked list and return its pointer**
 
 
+
 #include <iostream>
 using namespace std;
 
-class SinglyLinkedList {
+class LinkedList {
 
     struct Node {
         int data;
@@ -14,41 +15,42 @@ class SinglyLinkedList {
 
     Node* head;
 
-public:
+    public:
 
-    SinglyLinkedList() {
+    LinkedList() {
         head = NULL;
     }
 
-    void insertBegin(int x) {
-        Node* n = new Node{x, head};
-        head = n;
+    // Insert element at beginning
+    void push_front(int x) {
+        Node* newNode = new Node;
+        newNode->data = x;
+        newNode->next = head;
+        head = newNode;
     }
 
-    void insertPos(int x, int pos) {
-        if (pos < 1) return;
+    // Insert element at end
+    void push_back(int x) {
+        Node* newNode = new Node;
+        newNode->data = x;
+        newNode->next = NULL;
 
-        if (pos == 1) {
-            insertBegin(x);
+        if (head == NULL) {
+            head = newNode;
             return;
         }
 
         Node* temp = head;
-
-        for (int i = 1; i < pos - 1 && temp; i++)
+        while (temp->next != NULL) {
             temp = temp->next;
-
-        if (!temp) {
-            cout << "Invalid position\n";
-            return;
         }
 
-        Node* n = new Node{x, temp->next};
-        temp->next = n;
+        temp->next = newNode;
     }
 
-    void deleteBegin() {
-        if (!head) {
+    // Remove element from beginning
+    void pop_front() {
+        if (head == NULL) {
             cout << "List is empty\n";
             return;
         }
@@ -58,46 +60,53 @@ public:
         delete temp;
     }
 
-    void deletePos(int pos) {
-        if (!head || pos < 1) return;
+    // Remove element from end
+    void pop_back() {
+        if (head == NULL) {
+            cout << "List is empty\n";
+            return;
+        }
 
-        if (pos == 1) {
-            deleteBegin();
+        if (head->next == NULL) {
+            delete head;
+            head = NULL;
             return;
         }
 
         Node* temp = head;
 
-        for (int i = 1; i < pos - 1 && temp; i++)
+        while (temp->next->next != NULL) {
             temp = temp->next;
-
-        if (!temp || !temp->next) {
-            cout << "Invalid position\n";
-            return;
         }
 
-        Node* del = temp->next;
-        temp->next = del->next;
-        delete del;
+        delete temp->next;
+        temp->next = NULL;
     }
 
+    // Search for an element
     Node* search(int x) {
         Node* temp = head;
 
-        while (temp) {
-            if (temp->data == x)
+        while (temp != NULL) {
+            if (temp->data == x) {
                 return temp;
-
+            }
             temp = temp->next;
         }
 
         return NULL;
     }
 
+    // Display linked list
     void display() {
         Node* temp = head;
 
-        while (temp) {
+        if (head == NULL) {
+            cout << "List is empty\n";
+            return;
+        }
+
+        while (temp != NULL) {
             cout << temp->data << " -> ";
             temp = temp->next;
         }
@@ -108,28 +117,36 @@ public:
 
 int main() {
 
-    SinglyLinkedList s;
+    LinkedList l;
 
-    s.insertBegin(10);
-    s.insertBegin(20);
-    s.insertPos(30, 2);
+    l.push_front(20);
+    l.push_front(10);
+    l.push_back(30);
+    l.push_back(40);
 
-    cout << "List: ";
-    s.display();
+    cout << "Linked List: ";
+    l.display();
 
-    s.deleteBegin();
-    cout << "After deletion: ";
-    s.display();
+    l.pop_front();
+    cout << "After pop_front: ";
+    l.display();
 
-    s.deletePos(2);
-    cout << "After deleting position 2: ";
-    s.display();
+    l.pop_back();
+    cout << "After pop_back: ";
+    l.display();
 
-    cout << "Search 10: "
-         << (s.search(10) ? "Found" : "Not Found");
+    int x = 30;
+
+    if (l.search(x) != NULL) {
+        cout << x << " found in the list\n";
+    }
+    else {
+        cout << x << " not found in the list\n";
+    }
 
     return 0;
 }
+
 
 **OUTPUT**
 <img width="552" height="257" alt="image" src="https://github.com/user-attachments/assets/6136543b-625d-42c5-b0fb-997a553d6537" />
