@@ -269,7 +269,7 @@ int main() {
 *OUTPUT*
 <img width="625" height="290" alt="image" src="https://github.com/user-attachments/assets/90f4b7bb-7170-4484-9d7e-878848d5ca26" />
 
-**QUESTION 3:**
+**QUESTION 3:circular linked list**
 
 
 #include <iostream>
